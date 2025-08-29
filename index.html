@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <h1>My To-Do List</h1>
+    <div class="input-group">
+      <input type="text" id="taskTitleInput" placeholder="Title..." />
+      <input type="text" id="taskAboutInput" placeholder="About..." />
+      <button id="addTaskBtn" class="add-btn">
+        <i class="bx bx-plus"></i>
+      </button>
+    </div>
+
+    <!-- Search input -->
+    <div class="input-group">
+      <input type="text" id="searchInput" placeholder="Search tasks..." />
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- Popup Share -->
+  <div id="sharePopup" class="popup hidden">
+    <div class="popup-content">
+      <h3>Bagikan</h3>
+      <div class="share-icons">
+        <span class="iconify" data-icon="logos:whatsapp-icon" data-width="32"></span>
+        <span class="iconify" data-icon="logos:telegram" data-width="32"></span>
+        <span class="iconify" data-icon="logos:facebook" data-width="32"></span>
+        <span class="iconify" data-icon="ri:twitter-x-fill" data-width="32"></span>
+        <span class="iconify" data-icon="solar:copy-bold" data-width="32"></span>
+      </div>
+      <button id="closeShare">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Task Detail Popup -->
+  <div id="taskDetailPopup" class="popup hidden">
+    <div class="popup-content">
+      <h3>Task Details</h3>
+      <p id="detailTitle"></p>
+      <p id="detailAbout"></p>
+      <button id="closeTaskDetail">Close</button>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Edit Task</h3>
+      <input type="text" id="editTitleInput" placeholder="Title..." />
+      <textarea id="editAboutInput" placeholder="About..."></textarea>
+      <div class="modal-actions">
+        <button id="editCancel">Cancel</button>
+        <button id="editSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Delete this task?</h3>
+      <div class="modal-actions">
+        <button id="deleteYes">Yes</button>
+        <button id="deleteNo">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
